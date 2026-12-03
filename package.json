@@ -1,0 +1,21 @@
+{
+  "name": "traffic-signal-3d",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Interactive 3D model of a signalized intersection, its signals, detection, and NEMA TS2 / ATC controller cabinets.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5185 --strictPort",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 5186",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.187.0",
+    "typescript": "~5.9.3",
+    "vite": "^8.4.1"
+  }
+}
