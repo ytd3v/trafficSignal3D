@@ -1666,3 +1666,216 @@ details.more > :not(summary) {
     justify-content: flex-end;
   }
 }
+
+/* ───────── phones (portrait or landscape): compact keys on one row ───────── */
+@media (max-width: 640px), (max-height: 500px) {
+  :root {
+    --gap: 8px;
+    --guide-w: 300px;
+  }
+  .topbar {
+    gap: 6px;
+    align-items: stretch;
+  }
+  /* the brand shrinks to just the signal logo on its green plate */
+  .brand {
+    padding: 6px 8px;
+    border-radius: 7px;
+    box-shadow: inset 0 0 0 2px var(--sign-green), inset 0 0 0 3.5px var(--sign-white), var(--hard);
+  }
+  .brand > span:last-child {
+    display: none;
+  }
+  .logo {
+    gap: 2px;
+    padding: 3px;
+  }
+  .logo i {
+    width: 7px;
+    height: 7px;
+  }
+  .controls {
+    flex: 0 1 430px;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 4px;
+    padding: 4px;
+  }
+  .controls > * {
+    flex: 1 1 auto;
+  }
+  .controls .menu-wrap {
+    display: flex;
+  }
+  .controls .menu-wrap > .btn {
+    flex: 1;
+  }
+  .controls::before,
+  .controls::after {
+    display: none;
+  }
+  /* dropdown keys: stenciled label stacked over the value, no chevron */
+  .btn,
+  .btn.dd {
+    gap: 0;
+    padding: 4px 7px 3px;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+  }
+  .btn.dd {
+    flex-direction: column;
+    align-items: flex-start;
+    line-height: 1.15;
+  }
+  .btn.dd small {
+    font-size: 8.5px;
+    letter-spacing: 0.14em;
+  }
+  .btn.dd svg {
+    display: none;
+  }
+  .controls > .btn {
+    justify-content: center;
+  }
+  .menu {
+    top: calc(100% + 7px);
+    min-width: 132px;
+  }
+  .menu-wrap:first-child .menu {
+    right: auto;
+    left: 0;
+  }
+  .menu.list .opt,
+  .switch-row {
+    font-size: 12.5px;
+  }
+  /* zoom keys */
+  .vbtn {
+    width: 32px;
+    height: 32px;
+  }
+  .view-ctl {
+    gap: 2px;
+    padding: 3px;
+  }
+  #ui.guide-closed .view-ctl {
+    right: calc(var(--gap) + 34px);
+  }
+  .guide-tab {
+    padding: 10px 6px;
+    font-size: 11px;
+  }
+  /* signal controller: never under the zoom keys */
+  .ctrl {
+    max-width: calc(100vw - var(--gap) * 2 - 80px);
+    max-height: calc(100vh - 80px);
+    padding: 7px 9px 9px;
+  }
+  .ctrl.expanded,
+  .ctrl:not(.minimized) {
+    width: calc(100vw - var(--gap) * 2 - 80px);
+  }
+  .ctrl-title {
+    font-size: 11.5px;
+  }
+  .ctrl-head {
+    gap: 5px 6px;
+  }
+  .mode {
+    font-size: 10.5px;
+    padding: 2px 6px;
+  }
+  .icon-btn.small {
+    width: 24px;
+    height: 24px;
+  }
+  /* labels in the scene */
+  .hotspot {
+    gap: 5px;
+    padding: 3px 7px 2px 4px;
+    margin: -11px 0 0 -8px;
+    font-size: 10.5px;
+  }
+  .hotspot .txt small {
+    font-size: 9.5px;
+  }
+  .hotspot .pin {
+    width: 9px;
+    height: 9px;
+  }
+  .guide {
+    top: 54px;
+  }
+  .guide-body {
+    padding: 12px 13px 14px;
+  }
+  .guide-foot {
+    padding: 8px 10px 10px;
+  }
+  .nav {
+    padding: 5px 10px 6px;
+  }
+  .nav span {
+    font-size: 13px;
+  }
+  .modal {
+    width: calc(100vw - 16px);
+    max-height: calc(100vh - 32px);
+    padding: 0 16px 18px;
+  }
+  .modal h2:first-of-type {
+    margin: 0 -16px 14px;
+    padding: 13px 52px 11px 16px;
+    font-size: 15px;
+  }
+  .modal h2 {
+    font-size: 18px;
+  }
+}
+
+/* ───────── phone held upright: the guide becomes a sheet along the bottom ───────── */
+@media (max-width: 640px) {
+  .controls {
+    flex: 1;
+  }
+  .guide {
+    top: auto;
+    left: var(--gap);
+    right: var(--gap);
+    bottom: var(--gap);
+    width: auto;
+    height: min(56vh, 520px);
+  }
+  .guide.closed {
+    transform: translateY(calc(100% + 30px));
+  }
+  #ui {
+    --guide-space: 0px;
+  }
+  /* the sheet covers the bottom of the screen, so the controller and zoom keys step aside */
+  #ui:not(.guide-closed) .ctrl,
+  #ui:not(.guide-closed) .view-ctl {
+    display: none;
+  }
+  .view-ctl,
+  #ui.guide-closed .view-ctl {
+    right: var(--gap);
+    bottom: calc(var(--gap) + 104px);
+  }
+  .guide-tab {
+    top: auto;
+    bottom: var(--gap);
+    transform: translate(100%, 0);
+  }
+  .guide-tab.show {
+    transform: none;
+  }
+  .ctrl {
+    max-width: calc(100vw - var(--gap) * 2 - 40px);
+    max-height: 62vh;
+  }
+  .ctrl.expanded,
+  .ctrl:not(.minimized) {
+    width: calc(100vw - var(--gap) * 2 - 40px);
+  }
+}

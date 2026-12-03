@@ -110,6 +110,16 @@ export class UI {
     return this.guide.getBoundingClientRect().width || 380;
   }
 
+  /** The guide's resting box (ignores the slide-in transform, which may still be running). */
+  guideRect(): DOMRect {
+    const g = this.guide;
+    return new DOMRect(g.offsetLeft, g.offsetTop, g.offsetWidth, g.offsetHeight);
+  }
+
+  topbarBottom() {
+    return this.root.querySelector('.topbar')?.getBoundingClientRect().bottom ?? 0;
+  }
+
   controllerRect(): DOMRect {
     return this.ctrl.getBoundingClientRect();
   }
@@ -124,6 +134,9 @@ export class UI {
     if (open && window.innerWidth < 1280) this.ctrl.classList.remove('expanded');
     this.layout();
     this.app.updateCenterShift();
+    // phone: the guide sheet changes how much screen a close-up has, so re-frame it
+    const sel = this.app.selected;
+    if (window.innerWidth < window.innerHeight && sel && sel.id !== 'intersection') this.app.rig.flyTo(() => this.app.viewFor(sel), 0.6);
   }
 
   private closeMenus(except?: HTMLElement) {

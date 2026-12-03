@@ -10,6 +10,14 @@ import { SMAAPass } from 'three/addons/postprocessing/SMAAPass.js';
 import { HDRLoader } from 'three/addons/loaders/HDRLoader.js';
 import { setMaxAnisotropy } from '../materials/textures';
 
+/** Vertical field of view: 45° on landscape screens. On a tall phone screen it widens (partway
+ *  toward keeping the landscape's horizontal view), so things that fit on a laptop still fit. */
+function fovFor(aspect: number) {
+  if (aspect >= 1) return 45;
+  const t = Math.tan(THREE.MathUtils.degToRad(22.5)) / Math.pow(aspect, 0.6);
+  return THREE.MathUtils.radToDeg(2 * Math.atan(t));
+}
+
 export type TimeOfDay = 'day' | 'dusk' | 'night';
 
 interface Preset {
@@ -100,7 +108,7 @@ export class Stage {
     this.renderer = r;
     setMaxAnisotropy(r.capabilities.getMaxAnisotropy());
 
-    this.camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.05, 2500);
+    this.camera = new THREE.PerspectiveCamera(fovFor(window.innerWidth / window.innerHeight), window.innerWidth / window.innerHeight, 0.05, 2500);
     this.camera.position.set(34, 22, 40);
     this.camera.add(this.fill);
     this.fill.position.set(0.4, 0.6, 0);
@@ -389,6 +397,7 @@ export class Stage {
     const w = window.innerWidth;
     const h = window.innerHeight;
     this.camera.aspect = w / h;
+    this.camera.fov = fovFor(w / h);
     this.applyViewOffset();
     this.camera.updateProjectionMatrix();
     this.renderer.setSize(w, h);

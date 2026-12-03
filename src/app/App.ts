@@ -66,7 +66,7 @@ export class App {
 
     const wp = (o: THREE.Object3D, y = 0) => () => o.localToWorld(new THREE.Vector3(0, y, 0));
     const reg = this.registry;
-    this.ui.addHotspot('Controller cabinet', 'Click to open it', () => (this.variant === 'ts2' ? 'cabinet-ts2' : 'cabinet-atc'), wp(this.world.cabinetSite, 2.0));
+    this.ui.addHotspot('Controller cabinet', matchMedia('(pointer: coarse)').matches ? 'Tap to open it' : 'Click to open it', () => (this.variant === 'ts2' ? 'cabinet-ts2' : 'cabinet-atc'), wp(this.world.cabinetSite, 2.9));
     this.ui.addHotspot('Signal heads', null, () => 'head-thru-0', wp(reg.get('head-thru-0')!.object, 0.25));
     this.ui.addHotspot('Push button', null, () => 'aps-a-3', wp(reg.get('aps-a-3')!.object, 1.7));
     this.ui.addHotspot('Pedestrian signal', null, () => 'ped-b-3', wp(reg.get('ped-b-3')!.object, 0.3));
@@ -268,10 +268,17 @@ export class App {
   updateCenterShift(instant = false) {
     const W = window.innerWidth;
     const H = window.innerHeight;
-    const right = this.ui.guideOpen ? W - this.ui.guideWidth() - 28 : W;
+    const g = this.ui.guideRect();
+    const sheet = this.ui.guideOpen && g.width > W * 0.7; // phone: the guide is a sheet along the bottom
+    const right = this.ui.guideOpen && !sheet ? W - g.width - 28 : W;
     const ctrl = this.ui.controllerRect();
     let left = 0;
     let up = 0;
+    if (sheet) {
+      const top = this.ui.topbarBottom();
+      this.stage.setCenterShift(0, Math.round(H / 2 - (top + g.top) / 2), instant);
+      return;
+    }
     if (ctrl.height > H * 0.4) left = ctrl.right + 14; // tall panel: use the space to its right
     else up = Math.round(ctrl.height * 0.3); // short panel: lift the subject a little above it
     this.stage.setCenterShift(Math.round(W / 2 - (left + right) / 2), up, instant);
@@ -279,7 +286,8 @@ export class App {
 
   /** Camera goal for an entry (evaluated each frame while flying, so moving doors are tracked). */
   viewFor(e: Entry): Goal {
-    const v = e.view ?? {};
+    const portrait = window.innerWidth < window.innerHeight;
+    const v = { ...e.view, ...(portrait ? e.view?.portrait : undefined) };
     let target: THREE.Vector3;
     let radius = 1;
     if (v.target) target = v.target();
@@ -292,7 +300,11 @@ export class App {
     const q = frame.getWorldQuaternion(new THREE.Quaternion());
     const scale = frame.getWorldScale(new THREE.Vector3()).x; // enlarged equipment → step back proportionally
     const dir = new THREE.Vector3(...(v.dir ?? [0.5, 0.45, 1])).normalize().applyQuaternion(q);
-    const dist = v.dist !== undefined ? v.dist * scale : Math.max(radius * (v.fit ?? 2.4), (v.minDist ?? 0.5) * scale);
+    // phone with the guide sheet up: only the strip above it is free, so fitted close-ups step back
+    const g = this.ui.guideRect();
+    const sheet = portrait && !e.view?.portrait && this.ui.guideOpen && g.width > window.innerWidth * 0.7;
+    const room = sheet ? Math.sqrt(window.innerHeight / Math.max(200, g.top - 50)) : 1;
+    const dist = (v.dist !== undefined ? v.dist * scale : Math.max(radius * (v.fit ?? 2.4), (v.minDist ?? 0.5) * scale)) * room;
     return { pos: target.clone().addScaledVector(dir, dist), target };
   }
 

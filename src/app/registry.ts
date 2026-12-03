@@ -13,6 +13,8 @@ export interface ViewSpec {
   minDist?: number;
   /** Target override, in world space. */
   target?: () => THREE.Vector3;
+  /** Overrides used on a tall (portrait) screen, e.g. a phone held upright. */
+  portrait?: Omit<ViewSpec, 'portrait'>;
 }
 
 export interface Entry {

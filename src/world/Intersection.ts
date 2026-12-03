@@ -49,7 +49,13 @@ export function buildIntersection(reg: Registry, sim: SignalSim): IntersectionBu
     type: 'intersection',
     label: 'Main St at Elm St',
     object: ground.group,
-    view: { dist: 40, dir: [-0.5, 0.62, 0.78], target: () => new THREE.Vector3(2.5, 1.5, -1.5) },
+    // eye level with the signal heads, from the south approach, with the cabinet (NE corner) in view
+    view: {
+      dist: 30.5,
+      dir: [-13, 2.2, 31],
+      target: () => new THREE.Vector3(6, 3.5, -6),
+      portrait: { dist: 44, dir: [-0.4, 0.5, 0.82], target: () => new THREE.Vector3(4.5, 1.5, -4) },
+    },
   });
   const flatView = (o: THREE.Object3D, fit = 1.5, minDist = 5): ViewSpec => ({ dir: [-0.65, 1.0, 0.45], frame: o, fit, minDist });
   ground.loops.forEach((l, i) => {
