@@ -1,6 +1,6 @@
 # Traffic Signal 3D
 
-**Live:** https://ytraiba.github.io/trafficSignal3D/ (deployed to GitHub Pages on every push to `main`)
+**Live:** https://ytd3v.github.io/trafficSignal3D/ (deployed to GitHub Pages on every push to `main`)
 
 An interactive 3D model of a Massachusetts-style signalized intersection (Main St & Elm St) built with
 [Three.js](https://threejs.org). A step-by-step guide walks through the traffic control system, from the
